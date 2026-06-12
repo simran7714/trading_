@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradeLens | Secure Trading Data Analytics</title>
+    <meta name="description" content="Monitor your trading activities, track profits and losses, and visualize portfolio performance.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+    <!-- App Container -->
+    <div id="app">
+        <!-- Floating Theme Toggle Button -->
+        <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Theme">
+            <span class="theme-icon">🌙</span>
+        </button>
+
+        <!-- Auth View — Full-Screen Split Panel -->
+        <div id="auth-view" class="view active">
+            <!-- Particle Canvas Background -->
+            <canvas id="auth-particles-canvas" class="auth-particles-canvas"></canvas>
+
+            <!-- LEFT PANEL — Branding -->
+            <div class="auth-left-panel">
+                <div class="auth-left-content">
+                    <div class="auth-brand">
+                        <div class="auth-brand-logo">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                <rect width="48" height="48" rx="14" fill="url(#logoGrad)"/>
+                                <path d="M10 34 L20 20 L28 28 L36 14" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="36" cy="14" r="3" fill="white"/>
+                                <defs>
+                                    <linearGradient id="logoGrad" x1="0" y1="0" x2="48" y2="48">
+                                        <stop offset="0%" stop-color="#6366f1"/>
+                                        <stop offset="100%" stop-color="#a855f7"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <h1 class="auth-brand-name">TradeLens</h1>
+                    </div>
+                    <p class="auth-brand-tagline">Your AI-powered trading intelligence platform</p>
+
+                    <div class="auth-features">
+                        <div class="auth-feature-item">
+                            <div class="auth-feature-icon">📊</div>
+                            <div class="auth-feature-text">
+                                <strong>Real-Time Analytics</strong>
+                                <span>Track PnL, win rate & risk score</span>
+                            </div>
+                        </div>
+                        <div class="auth-feature-item">
+                            <div class="auth-feature-icon">🤖</div>
+                            <div class="auth-feature-text">
+                                <strong>AI Smart Insights</strong>
+                                <span>Personalized strategy recommendations</span>
+                            </div>
+                        </div>
+                        <div class="auth-feature-item">
+                            <div class="auth-feature-icon">🛡️</div>
+                            <div class="auth-feature-text">
+                                <strong>Fraud Detection</strong>
+                                <span>Advanced anomaly monitoring engine</span>
+                            </div>
+                        </div>
+                        <div class="auth-feature-item">
+                            <div class="auth-feature-icon">🏦</div>
+                            <div class="auth-feature-text">
+                                <strong>Portfolio Management</strong>
+                                <span>Multi-asset trade journaling</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="auth-stat-row">
+                        <div class="auth-stat">
+                            <span class="auth-stat-num">10K+</span>
+                            <span class="auth-stat-label">Traders</span>
+                        </div>
+                        <div class="auth-stat-divider"></div>
+                        <div class="auth-stat">
+                            <span class="auth-stat-num">$2.4B</span>
+                            <span class="auth-stat-label">Volume Tracked</span>
+                        </div>
+                        <div class="auth-stat-divider"></div>
+                        <div class="auth-stat">
+                            <span class="auth-stat-num">99.9%</span>
+                            <span class="auth-stat-label">Uptime</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL — Auth Forms -->
+            <div class="auth-right-panel">
+                <div class="auth-right-inner">
+
+                    <!-- Tab Switcher -->
+                    <div class="auth-tab-bar" id="auth-tab-bar">
+                        <button class="auth-tab-btn active" id="tab-login-btn" onclick="switchAuthTab('login')">Sign In</button>
+                        <button class="auth-tab-btn" id="tab-register-btn" onclick="switchAuthTab('register')">Register</button>
+                        <button class="auth-tab-btn" id="tab-search-btn" onclick="switchAuthTab('search')">
+                            <span class="ai-tab-icon">✨</span> AI Search
+                        </button>
+                        <div class="auth-tab-indicator" id="auth-tab-indicator"></div>
+                    </div>
+
+                    <!-- LOGIN PANEL -->
+                    <div class="auth-panel active" id="panel-login">
+                        <div class="auth-panel-header">
+                            <h2>Welcome back</h2>
+                            <p>Sign in to your TradeLens account</p>
+                        </div>
+                        <form id="auth-form" class="auth-form-inner" autocomplete="on">
+                            <div class="auth-field-group">
+                                <label for="username" class="auth-label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+                                    Username
+                                </label>
+                                <div class="auth-input-wrapper">
+                                    <input type="text" id="username" class="auth-input" placeholder="Enter your username" autocomplete="username">
+                                </div>
+                            </div>
+                            <div class="auth-field-group">
+                                <label for="password" class="auth-label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                    Password
+                                </label>
+                                <div class="auth-input-wrapper auth-password-wrapper">
+                                    <input type="password" id="password" class="auth-input" placeholder="Enter your password" autocomplete="current-password">
+                                    <button type="button" class="auth-eye-btn" id="login-eye-btn" onclick="togglePasswordVisibility('password', 'login-eye-btn')">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Hidden fields for register mode (kept for JS compatibility) -->
+                            <div id="phone-group" style="display:none;">
+                                <div class="auth-field-group">
+                                    <label for="phone" class="auth-label">Phone Number</label>
+                                    <div class="auth-input-wrapper phone-input-wrapper">
+                                        <select id="phone-country-code" class="auth-country-select">
+                                            <option value="+1">🇺🇸 +1</option>
+                                            <option value="+91">🇮🇳 +91</option>
+                                            <option value="+44">🇬🇧 +44</option>
+                                            <option value="+49">🇩🇪 +49</option>
+                                            <option value="+81">🇯🇵 +81</option>
+                                            <option value="+61">🇦🇺 +61</option>
+                                            <option value="+86">🇨🇳 +86</option>
+                                        </select>
+                                        <input type="tel" id="phone" class="auth-input" placeholder="Phone number (optional)">
+                                    </div>
+                                    <span id="phone-validation-msg" class="auth-validation-msg"></span>
+                                </div>
+                            </div>
+                            <div id="email-group" style="display:none;">
+                                <div class="auth-field-group">
+                                    <label for="email" class="auth-label">Email</label>
+                                    <input type="email" id="email" class="auth-input" placeholder="Email (optional)">
+                                </div>
+                            </div>
+                            <div id="broker-group" style="display:none;">
+                                <div class="auth-field-group">
+                                    <label for="broker" class="auth-label">Broker Name</label>
+                                    <input type="text" id="broker" class="auth-input" placeholder="e.g. Binance (optional)">
+                                </div>
+                            </div>
+                            <div id="balance-group" style="display:none;">
+                                <div class="auth-field-group">
+                                    <label for="balance" class="auth-label">Initial Balance</label>
+                                    <input type="number" id="balance" class="auth-input" step="any" placeholder="e.g. 10000.00">
+                                </div>
+                            </div>
+
+                            <button type="submit" id="auth-submit-btn" class="auth-submit-btn">
+                                <span class="auth-btn-text">Sign In</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </button>
+                        </form>
+                        <div id="auth-error" class="auth-msg-box" style="display:none;"></div>
+                        <div class="auth-switch-hint">
+                            Don't have an account?
+                            <a href="#" id="toggle-auth" onclick="switchAuthTab('register'); return false;">Create one</a>
+                        </div>
+                        <div id="auth-toggle-text" style="display:none;"></div>
+                    </div>
+
+                    <!-- REGISTER PANEL -->
+                    <div class="auth-panel" id="panel-register">
+                        <div class="auth-panel-header">
+                            <h2>Create account</h2>
+                            <p>Join TradeLens and start tracking</p>
+                        </div>
+                        <form id="register-form-ui" class="auth-form-inner" autocomplete="on" onsubmit="handleRegisterSubmit(event)">
+                            <div class="auth-form-grid">
+                                <div class="auth-field-group">
+                                    <label class="auth-label">Username</label>
+                                    <input type="text" id="reg-username" class="auth-input" placeholder="Choose a username" autocomplete="username" required>
+                                </div>
+                                <div class="auth-field-group">
+                                    <label class="auth-label">Broker (optional)</label>
+                                    <input type="text" id="reg-broker" class="auth-input" placeholder="e.g. Binance">
+                                </div>
+                            </div>
+                            <div class="auth-field-group">
+                                <label class="auth-label">Email (optional)</label>
+                                <input type="email" id="reg-email" class="auth-input" placeholder="your@email.com" autocomplete="email">
+                            </div>
+                            <div class="auth-field-group">
+                                <label class="auth-label">Phone (optional)</label>
+                                <div class="auth-input-wrapper phone-input-wrapper">
+                                    <select id="reg-phone-country" class="auth-country-select">
+                                        <option value="+1">🇺🇸 +1</option>
+                                        <option value="+91">🇮🇳 +91</option>
+                                        <option value="+44">🇬🇧 +44</option>
+                                        <option value="+49">🇩🇪 +49</option>
+                                        <option value="+81">🇯🇵 +81</option>
+                                        <option value="+61">🇦🇺 +61</option>
+                                        <option value="+86">🇨🇳 +86</option>
+                                    </select>
+                                    <input type="tel" id="reg-phone" class="auth-input" placeholder="Phone number">
+                                </div>
+                            </div>
+                            <div class="auth-form-grid">
+                                <div class="auth-field-group">
+                                    <label class="auth-label">Password</label>
+                                    <div class="auth-input-wrapper auth-password-wrapper">
+                                        <input type="password" id="reg-password" class="auth-input" placeholder="Create password" autocomplete="new-password" required>
+                                        <button type="button" class="auth-eye-btn" onclick="togglePasswordVisibility('reg-password', this)">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="auth-field-group">
+                                    <label class="auth-label">Initial Balance</label>
+                                    <input type="number" id="reg-balance" class="auth-input" placeholder="10000.00" step="any">
+                                </div>
+                            </div>
+                            <button type="submit" class="auth-submit-btn auth-register-btn">
+                                <span>Create Account</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+                            </button>
+                        </form>
+                        <div id="register-msg" class="auth-msg-box" style="display:none;"></div>
+                        <div class="auth-switch-hint">
+                            Already have an account?
+                            <a href="#" onclick="switchAuthTab('login'); return false;">Sign in</a>
+                        </div>
+                    </div>
+
+                    <!-- AI SEARCH PANEL -->
+                    <div class="auth-panel" id="panel-search">
+                        <div class="auth-panel-header">
+                            <h2 class="auth-ai-title">
+                                <span class="ai-sparkle">✨</span> AI Trader Search
+                            </h2>
+                            <p>Find any trader by username, ID, phone or email</p>
+                        </div>
+                        <form id="ai-search-form" class="auth-form-inner">
+                            <div class="auth-form-grid">
+                                <div class="auth-field-group">
+                                    <label class="auth-label">Username</label>
+                                    <input type="text" id="ai-search-username" list="search-username-options" class="auth-input" placeholder="e.g. alice">
+                                    <datalist id="search-username-options"></datalist>
+                                </div>
+                                <div class="auth-field-group">
+                                    <label class="auth-label">Trader ID</label>
+                                    <input type="text" id="ai-search-id" class="auth-input" placeholder="e.g. TL-0042">
+                                </div>
+                            </div>
+                            <div class="auth-form-grid">
+                                <div class="auth-field-group">
+                                    <label class="auth-label">Phone</label>
+                                    <input type="tel" id="ai-search-phone" class="auth-input" placeholder="+91 9876543210">
+                                </div>
+                                <div class="auth-field-group">
+                                    <label class="auth-label">Email</label>
+                                    <input type="email" id="ai-search-email" class="auth-input" placeholder="trader@email.com">
+                                </div>
+                            </div>
+                            <button type="submit" class="auth-submit-btn auth-search-btn">
+                                <span>🔍 Search Trader</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                            </button>
+                        </form>
+                        <div id="ai-search-error" class="auth-msg-box" style="display:none;"></div>
+                        <div class="auth-ai-hint">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                            Fill at least one field. New traders are auto-created.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="view">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>TradeLens</h2>
+                </div>
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li class="active"><a href="#" data-target="overview-section">Dashboard</a></li>
+                        <li><a href="#" data-target="history-section">Trade History</a></li>
+                    </ul>
+                    <div class="sidebar-performance" style="padding: 1.25rem; margin-top: 1.5rem; border-top: 1px solid var(--border); margin-left: 1rem; margin-right: 1rem; background: rgba(30, 41, 59, 0.25); border-radius: 8px;">
+                        <h3 style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.75rem; font-weight: 600;">Performance Status</h3>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem;">
+                            <span id="metric-performance-badge" style="padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; background: rgba(148, 163, 184, 0.1); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.2); display: inline-block;">No Data</span>
+                        </div>
+                        <div id="metric-performance-desc" style="font-size: 0.725rem; color: var(--text-secondary); margin-top: 0.5rem; line-height: 1.3;">Log closed trades to evaluate</div>
+                        <div id="performance-stats" style="font-size: 0.725rem; color: var(--text-secondary); margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.25rem 0.4rem; align-items: center;">
+                            <a href="#" id="performance-winrate" class="subtopic">Win Rate: 0%</a>
+                            <span style="color: rgba(255,255,255,0.15)">|</span>
+                            <a href="#" id="performance-losrate" class="subtopic">Loss Rate: 0%</a>
+                            <span style="color: rgba(255,255,255,0.15)">|</span>
+                            <a href="#" id="performance-holdtime" class="subtopic">Time: -</a>
+                            <span style="color: rgba(255,255,255,0.15)">|</span>
+                            <a href="#" id="performance-history" class="subtopic">History</a>
+                        </div>
+                    </div>
+                </nav>
+                <div class="sidebar-footer">
+                    <!-- Sidebar Up/Down Slider Tabs -->
+                    <div class="sidebar-slider-tabs">
+                        <button type="button" class="sidebar-slider-tab active" data-slide="0">👤 Profile</button>
+                        <button type="button" class="sidebar-slider-tab" data-slide="1">🏛️ Bank & Funds</button>
+                    </div>
+
+                    <!-- Vertical Slider Viewport -->
+                    <div class="sidebar-slider-viewport">
+                        <div class="sidebar-slider-track" id="sidebar-slider-track">
+                            <!-- Slide 0: Trader Details -->
+                            <div class="sidebar-slide" data-slide-index="0">
+                                <div class="trader-details">
+                                    <p id="user-display">User</p>
+                                    <p id="user-id-display" class="detail-text">ID: -</p>
+                                    <p id="user-broker-display" class="detail-text">Broker: -</p>
+                                    <p id="user-phone-display" class="detail-text">Phone: -</p>
+                                    <p id="user-location-display" class="detail-text">Location: -</p>
+                                    <p id="support-phone-display" class="detail-text" style="color: var(--accent); font-weight: 500; font-size: 0.725rem; margin-top: 0.2rem;"></p>
+                                    <p id="user-date-display" class="detail-text">Logged In: -</p>
+                                </div>
+                            </div>
+                            <!-- Slide 1: Bank Account Card & Transfer Slider -->
+                            <div class="sidebar-slide" data-slide-index="1">
+                                <div id="user-bank-card-container" style="width: 100%;">
+                                    <!-- Rendered dynamically by main.js -->
+                                </div>
+                                <div id="sidebar-slider-container" style="width: 100%; margin-top: 0.5rem;">
+                                    <!-- Fund Allocation Slider rendered dynamically by main.js -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="edit-profile-btn" class="btn primary-btn" style="margin-bottom: 0.5rem; width: 100%;">Edit Profile</button>
+                    <button id="logout-btn" class="btn secondary-btn" style="width: 100%;">Back to Search</button>
+                </div>
+            </aside>
+            <main class="main-content">
+                <header class="topbar">
+                    <h1>Overview</h1>
+                </header>
+
+                <div class="content-sections">
+                    <!-- Overview Section -->
+                    <section id="overview-section" class="section active">
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <h3>Account Balance</h3>
+                                <div id="metric-balance" class="metric-value">₹0.00</div>
+                            </div>
+                            <div class="metric-card">
+                                <h3>Total PnL</h3>
+                                <p id="metric-pnl" class="metric-value">₹0.00</p>
+                            </div>
+                            <div class="metric-card">
+                                <h3>Win Rate</h3>
+                                <p id="metric-winrate" class="metric-value">0%</p>
+                            </div>
+                            <div class="metric-card">
+                                <h3>Total Trades (Closed)</h3>
+                                <p id="metric-trades" class="metric-value">0</p>
+                            </div>
+                        </div>
+
+                        <div class="market-chart-container">
+                            <div class="market-chart-card">
+                                <h3>Market Action (BTC/USD) - SMC/ICT View</h3>
+                                <div id="tv-chart" style="width: 100%; height: 400px; margin-top: 1rem;"></div>
+                            </div>
+                        </div>
+
+
+                        
+                        <div class="insights-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem; max-width: 1000px; margin-left: auto; margin-right: auto;">
+                            <div class="risk-meter-card" style="width: 100%; margin: 0;">
+                                <h3>Risk Profile Analyzer</h3>
+                                <div class="risk-meter-container">
+                                    <svg class="risk-svg" viewBox="0 0 100 100">
+                                        <circle class="risk-track" cx="50" cy="50" r="40"></circle>
+                                        <circle id="risk-fill" class="risk-fill" cx="50" cy="50" r="40"></circle>
+                                    </svg>
+                                    <div class="risk-value-container">
+                                        <span id="risk-score-display">0</span>
+                                        <span id="risk-level-display" class="risk-label">Unknown</span>
+                                    </div>
+                                </div>
+                                <div id="risk-description" style="font-size: 0.8rem; color: var(--text-secondary); text-align: center; margin-top: 0.2rem;">Analyzing trader risk...</div>
+                                <div class="risk-legend" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 0.8rem; font-size: 0.7rem; margin-top: 0.5rem; color: var(--text-secondary); text-align: left; width: 100%; padding: 0 0.5rem;">
+                                    <span><span style="color: #00e676; margin-right: 3px;">●</span> Low Risk</span>
+                                    <span><span style="color: #ffeb3b; margin-right: 3px;">●</span> Moderate Risk</span>
+                                    <span><span style="color: #ff9100; margin-right: 3px;">●</span> High Risk</span>
+                                    <span><span style="color: #ff1744; margin-right: 3px;">●</span> Critical Risk</span>
+                                </div>
+                                <div class="risk-details">
+                                    <div class="risk-detail-item">
+                                        Max Losses Row
+                                        <div id="risk-detail-losses" class="risk-detail-value">-</div>
+                                    </div>
+                                    <div class="risk-detail-item">
+                                        Open Trades
+                                        <div id="risk-detail-exposure" class="risk-detail-value">-</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="fraud-card" style="width: 100%; margin: 0; background: rgba(30, 41, 59, 0.45); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.25rem; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; height: 100%;">
+                                <h3 style="margin-bottom: 0.5rem; width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center;">
+                                    Fraud Anomaly Monitor
+                                    <span id="fraud-status-badge" class="badge" style="font-size: 0.7rem; padding: 0.2rem 0.6rem; border-radius: 20px; font-weight: 700; text-transform: uppercase; color: #fff; background-color: #00e676;">SECURE</span>
+                                </h3>
+                                <div class="fraud-gauge-container" style="position: relative; width: 100px; height: 100px; margin: 0.5rem 0;">
+                                    <svg viewBox="0 0 100 100" style="transform: rotate(-90deg); width: 100%; height: 100%;">
+                                        <circle cx="50" cy="50" r="40" style="fill: none; stroke: rgba(255,255,255,0.05); stroke-width: 8;"></circle>
+                                        <circle id="fraud-fill" cx="50" cy="50" r="40" style="fill: none; stroke: #00e676; stroke-width: 8; stroke-dasharray: 251.2; stroke-dashoffset: 251.2; stroke-linecap: round; transition: stroke-dashoffset 0.8s ease, stroke 0.8s ease;"></circle>
+                                    </svg>
+                                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center;">
+                                        <span id="fraud-score-display" style="font-size: 1.5rem; font-weight: 700; color: var(--text-primary);">0</span>
+                                        <span style="font-size: 0.5rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px;">Anomaly Score</span>
+                                    </div>
+                                </div>
+                                <div id="fraud-description" style="font-size: 0.8rem; color: var(--text-secondary); text-align: center; margin-top: 0.2rem; min-height: 24px;">No anomalies detected</div>
+                                <div class="fraud-alerts-list" id="fraud-alerts-list" style="width: 100%; margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; text-align: left; font-size: 0.75rem; min-height: 70px;">
+                                    <!-- Dynamic alerts go here -->
+                                </div>
+                            </div>
+
+                            <div class="buy-sell-card" style="width: 100%; margin: 0; background: rgba(30, 41, 59, 0.45); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.25rem; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; height: 100%;">
+                                <h3 style="margin-bottom: 0.5rem; width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center;">
+                                    Buy / Sell Ratio
+                                    <span id="buy-sell-dominant-badge" class="badge" style="font-size: 0.7rem; padding: 0.2rem 0.6rem; border-radius: 20px; font-weight: 700; text-transform: uppercase; color: #fff; background-color: var(--accent);">NEUTRAL</span>
+                                </h3>
+                                <div class="ratio-bar-wrapper" style="width: 100%; margin: 0.8rem 0;">
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.25rem;">
+                                        <span id="buy-ratio-text">BUY: 50%</span>
+                                        <span id="sell-ratio-text">SELL: 50%</span>
+                                    </div>
+                                    <div class="ratio-progress-bar" style="width: 100%; height: 12px; background-color: rgba(255,255,255,0.05); border-radius: 6px; overflow: hidden; display: flex;">
+                                        <div id="buy-ratio-fill" style="width: 50%; height: 100%; background: linear-gradient(90deg, #10b981, #059669); transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);"></div>
+                                        <div id="sell-ratio-fill" style="width: 50%; height: 100%; background: linear-gradient(90deg, #ef4444, #dc2626); transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);"></div>
+                                    </div>
+                                </div>
+                                <div class="buy-sell-details" style="width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; border-top: 1px solid var(--border); padding-top: 0.75rem; font-size: 0.75rem; text-align: left; margin-top: auto;">
+                                    <div style="border-right: 1px solid var(--border); padding-right: 0.5rem;">
+                                        <h4 style="color: #10b981; margin-bottom: 0.25rem; font-size: 0.8rem; font-weight: 600;">Long (BUY)</h4>
+                                        <div style="display: flex; justify-content: space-between; margin-bottom: 2px;">
+                                            <span style="color: var(--text-secondary);">Trades:</span>
+                                            <span id="buy-count-val" style="font-weight: 600;">0</span>
+                                        </div>
+                                        <div style="display: flex; justify-content: space-between; margin-bottom: 2px;">
+                                            <span style="color: var(--text-secondary);">Win Rate:</span>
+                                            <span id="buy-winrate-val" style="font-weight: 600;">0%</span>
+                                        </div>
+                                        <div style="display: flex; justify-content: space-between;">
+                                            <span style="color: var(--text-secondary);">Net PnL:</span>
+                                            <span id="buy-pnl-val" style="font-weight: 600;">₹0.00</span>
+                                        </div>
+                                    </div>
+                                    <div style="padding-left: 0.25rem;">
+                                        <h4 style="color: #ef4444; margin-bottom: 0.25rem; font-size: 0.8rem; font-weight: 600;">Short (SELL)</h4>
+                                        <div style="display: flex; justify-content: space-between; margin-bottom: 2px;">
+                                            <span style="color: var(--text-secondary);">Trades:</span>
+                                            <span id="sell-count-val" style="font-weight: 600;">0</span>
+                                        </div>
+                                        <div style="display: flex; justify-content: space-between; margin-bottom: 2px;">
+                                            <span style="color: var(--text-secondary);">Win Rate:</span>
+                                            <span id="sell-winrate-val" style="font-weight: 600;">0%</span>
+                                        </div>
+                                        <div style="display: flex; justify-content: space-between;">
+                                            <span style="color: var(--text-secondary);">Net PnL:</span>
+                                            <span id="sell-pnl-val" style="font-weight: 600;">₹0.00</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="recent-trades-container">
+                            <div class="section-header">
+                                <h3>Recent Trades</h3>
+                            </div>
+                            <div id="overview-trades-grid" class="trades-grid">
+                                <!-- Trade blocks will be injected here -->
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Trade History Section -->
+                    <section id="history-section" class="section">
+                        <!-- Performance Status Bar inside Trade History -->
+                        <div class="history-performance-status" style="background: rgba(30, 41, 59, 0.25); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <span id="history-performance-badge" style="padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; background: rgba(148, 163, 184, 0.1); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.2); display: inline-block;">No Data</span>
+                            </div>
+                            <div id="history-performance-desc" style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.3;">Log closed trades to evaluate</div>
+                            <div id="history-performance-stats" style="font-size: 0.8rem; color: var(--text-secondary); display: flex; gap: 0.75rem; align-items: center;">
+                                <a href="#" id="history-perf-winrate" class="subtopic">Win Rate: 0%</a>
+                                <span style="color: rgba(255,255,255,0.15)">|</span>
+                                <a href="#" id="history-perf-losrate" class="subtopic">Loss Rate: 0%</a>
+                                <span style="color: rgba(255,255,255,0.15)">|</span>
+                                <a href="#" id="history-perf-holdtime" class="subtopic">Time: -</a>
+                                <span style="color: rgba(255,255,255,0.15)">|</span>
+                                <a href="#" id="history-perf-history" class="subtopic">History</a>
+                            </div>
+                        </div>
+
+                        <div class="journal-card">
+                            <div class="journal-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                                <h3>Trade History</h3>
+                                <div class="filter-group" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                    <input type="text" id="history-search-symbol" placeholder="Search Symbol..." style="background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 6px; padding: 0.4rem 0.75rem; color: #fff; font-size: 0.8rem; outline: none;">
+                                    <select id="history-filter-type" style="background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 6px; padding: 0.4rem 0.75rem; color: #fff; font-size: 0.8rem; outline: none;">
+                                        <option value="ALL">All Types</option>
+                                        <option value="BUY">BUY</option>
+                                        <option value="SELL">SELL</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="trades-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Entry Date</th>
+                                            <th>Exit Date</th>
+                                            <th>Symbol</th>
+                                            <th>Type</th>
+                                            <th>Quantity</th>
+                                            <th>Entry Price</th>
+                                            <th>Exit Price</th>
+                                            <th>PnL</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="history-tbody">
+                                        <!-- Closed trades will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="history-summary-container" style="margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+                            <!-- Time Analysis Card -->
+                            <div class="summary-card" style="background-color: var(--bg-card); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border);">
+                                <h3 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                                    <span>⏱️</span> Hold Time Analysis (Time)
+                                </h3>
+                                <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.85rem;">
+                                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem;">
+                                        <span style="color: var(--text-secondary);">Average Hold Time (Overall):</span>
+                                        <span id="history-hold-overall" style="font-weight: 600;">-</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem;">
+                                        <span style="color: var(--text-secondary);">Winning Trades Hold Time:</span>
+                                        <span id="history-hold-winning" style="font-weight: 600; color: var(--success);">-</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; padding-bottom: 0.25rem;">
+                                        <span style="color: var(--text-secondary);">Losing Trades Hold Time:</span>
+                                        <span id="history-hold-losing" style="font-weight: 600; color: var(--danger);">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- History Summary Card -->
+                            <div class="summary-card" style="background-color: var(--bg-card); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border);">
+                                <h3 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                                    <span>📊</span> Performance Summary (History)
+                                </h3>
+                                <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.85rem;">
+                                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem;">
+                                        <span style="color: var(--text-secondary);">Total Closed Trades:</span>
+                                        <span id="history-total-closed" style="font-weight: 600;">-</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem;">
+                                        <span style="color: var(--text-secondary);">Win / Loss Ratio:</span>
+                                        <span id="history-win-loss" style="font-weight: 600;">-</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; padding-bottom: 0.25rem;">
+                                        <span style="color: var(--text-secondary);">Total Realized PnL:</span>
+                                        <span id="history-realized-pnl" style="font-weight: 600;">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- New Trade Modal -->
+    <div id="trade-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="trade-modal-title">Log Trade</h2>
+            <form id="trade-form">
+                <input type="hidden" id="trade-id" value="">
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="trade-symbol">Symbol</label>
+                        <input type="text" id="trade-symbol" required placeholder="e.g. AAPL">
+                    </div>
+                    <div class="input-group">
+                        <label for="trade-type">Type</label>
+                        <select id="trade-type" required>
+                            <option value="BUY">Long (Buy)</option>
+                            <option value="SELL">Short (Sell)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="trade-quantity">Quantity</label>
+                        <input type="number" id="trade-quantity" step="any" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="trade-status">Status</label>
+                        <select id="trade-status" required>
+                            <option value="OPEN">Open</option>
+                            <option value="CLOSED">Closed</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="trade-entry">Entry Price</label>
+                        <input type="number" id="trade-entry" step="any" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="trade-exit">Exit Price</label>
+                        <input type="number" id="trade-exit" step="any">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="trade-entry-date">Entry Date</label>
+                        <input type="date" id="trade-entry-date" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="trade-exit-date">Exit Date</label>
+                        <input type="date" id="trade-exit-date">
+                    </div>
+                </div>
+                <button type="submit" id="trade-submit-btn" class="btn primary-btn w-100">Save Trade</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-content profile-modal-content">
+            <span class="close-modal">&times;</span>
+
+            <!-- Tab Navigation -->
+            <div class="profile-tabs">
+                <button class="profile-tab active" data-tab="edit-profile-tab" id="tab-edit-profile">
+                    ✏️ Edit Profile
+                </button>
+                <button class="profile-tab" data-tab="withdraw-tab" id="tab-withdraw">
+                    💸 Withdraw Funds
+                </button>
+            </div>
+
+            <!-- Edit Profile Tab -->
+            <div id="edit-profile-tab" class="profile-tab-content active">
+                <form id="profile-form">
+                    <div class="input-group">
+                        <label for="profile-user-id">User ID (Custom)</label>
+                        <input type="text" id="profile-user-id" name="username" autocomplete="username" placeholder="e.g. TraderX">
+                    </div>
+                    <div class="input-group">
+                        <label for="profile-phone">Phone Number</label>
+                        <div class="phone-input-wrapper">
+                            <select id="profile-phone-country-code">
+                                <option value="+1">🇺🇸 +1</option>
+                                <option value="+91">🇮🇳 +91</option>
+                                <option value="+44">🇬🇧 +44</option>
+                                <option value="+49">🇩🇪 +49</option>
+                                <option value="+81">🇯🇵 +81</option>
+                                <option value="+61">🇦🇺 +61</option>
+                                <option value="+86">🇨🇳 +86</option>
+                            </select>
+                            <input type="tel" id="profile-phone" name="phone" autocomplete="tel" placeholder="Your phone number">
+                        </div>
+                        <span id="profile-phone-validation-msg" class="validation-msg"></span>
+                    </div>
+                    <div class="input-group">
+                        <label for="profile-email">Email</label>
+                        <input type="email" id="profile-email" name="email" autocomplete="email" placeholder="Your email address">
+                    </div>
+                    <div class="input-group">
+                        <label for="profile-broker">Broker Name</label>
+                        <input type="text" id="profile-broker" name="broker" list="broker-options" autocomplete="off" placeholder="e.g. Binance">
+                        <datalist id="broker-options">
+                            <option value="Binance"></option>
+                            <option value="Coinbase"></option>
+                            <option value="Robinhood"></option>
+                            <option value="Interactive Brokers"></option>
+                            <option value="MetaTrader 4/5"></option>
+                            <option value="TradeStation"></option>
+                            <option value="OANDA"></option>
+                            <option value="TD Ameritrade"></option>
+                            <option value="E*TRADE"></option>
+                            <option value="Charles Schwab"></option>
+                            <option value="Fidelity"></option>
+                            <option value="Webull"></option>
+                            <option value="Kraken"></option>
+                            <option value="Bybit"></option>
+                        </datalist>
+                    </div>
+                    <div class="input-group">
+                        <label for="profile-joined-date">Login Date</label>
+                        <input type="date" id="profile-joined-date" readonly>
+                    </div>
+                    <div class="input-group">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+                            <label for="profile-location" style="margin: 0;">Location</label>
+                            <button type="button" id="auto-detect-location-btn" style="background: none; border: none; color: var(--accent); font-size: 0.75rem; cursor: pointer; display: flex; align-items: center; gap: 2px; font-weight: 600; padding: 0;">
+                                📍 Auto-Detect
+                            </button>
+                        </div>
+                        <input type="text" id="profile-location" name="location" placeholder="e.g. Mumbai, India">
+                    </div>
+                    <div class="input-group">
+                        <label for="profile-bank-name">Bank Name</label>
+                        <input type="text" id="profile-bank-name" name="bank_name" list="banks-list" placeholder="e.g. Chase Bank">
+                        <datalist id="banks-list">
+                            <!-- Populated dynamically via JS based on location -->
+                        </datalist>
+                    </div>
+                    <div class="input-group">
+                        <label for="profile-bank-acc">Bank Account Number</label>
+                        <input type="text" id="profile-bank-acc" name="bank_account_no" placeholder="e.g. 1234567890">
+                    </div>
+                    <div class="input-group">
+                        <label for="profile-balance">Initial Balance (₹)</label>
+                        <input type="number" id="profile-balance" name="balance" step="any" placeholder="e.g. 10000.00">
+                    </div>
+                    <button type="submit" class="btn primary-btn w-100">Save Profile</button>
+                </form>
+            </div>
+
+            <!-- Withdraw Funds Tab -->
+            <div id="withdraw-tab" class="profile-tab-content">
+                <div class="withdraw-panel">
+
+                    <!-- Current Balance Display -->
+                    <div class="withdraw-balance-section">
+                        <div class="withdraw-balance-label">Available Trading Balance</div>
+                        <div class="withdraw-balance-amount" id="withdraw-current-balance">₹0.00</div>
+                        <div class="withdraw-balance-sub">Funds will be sent to your linked bank</div>
+                    </div>
+
+                    <!-- Destination Bank Card -->
+                    <div class="withdraw-bank-dest" id="withdraw-bank-dest">
+                        <div class="withdraw-bank-dest-icon">🏛️</div>
+                        <div class="withdraw-bank-dest-info">
+                            <div class="withdraw-bank-dest-name" id="withdraw-dest-bank-name">No bank linked</div>
+                            <div class="withdraw-bank-dest-acc" id="withdraw-dest-bank-acc">Link a bank account first</div>
+                        </div>
+                        <div class="withdraw-bank-dest-badge" id="withdraw-linked-badge">—</div>
+                    </div>
+
+                    <!-- Amount Input -->
+                    <div class="withdraw-amount-section">
+                        <label class="withdraw-label">Withdrawal Amount</label>
+                        <div class="withdraw-input-wrapper">
+                            <span class="withdraw-currency-symbol">₹</span>
+                            <input
+                                type="number"
+                                id="withdraw-amount-input"
+                                class="withdraw-amount-input"
+                                placeholder="0.00"
+                                min="0"
+                                step="100"
+                            >
+                        </div>
+
+                        <!-- Quick Amount Chips -->
+                        <div class="withdraw-quick-chips" id="withdraw-quick-chips">
+                            <button type="button" class="withdraw-chip" data-pct="0.25">25%</button>
+                            <button type="button" class="withdraw-chip" data-pct="0.50">50%</button>
+                            <button type="button" class="withdraw-chip" data-pct="0.75">75%</button>
+                            <button type="button" class="withdraw-chip" data-pct="1.00">Max</button>
+                        </div>
+
+                        <!-- Slider -->
+                        <input
+                            type="range"
+                            id="withdraw-slider"
+                            class="withdraw-slider"
+                            min="0"
+                            max="100000"
+                            step="100"
+                            value="0"
+                        >
+                        <div class="withdraw-slider-minmax">
+                            <span>₹0</span>
+                            <span id="withdraw-slider-max-label">₹0</span>
+                        </div>
+                    </div>
+
+                    <!-- Summary Row -->
+                    <div class="withdraw-summary" id="withdraw-summary">
+                        <div class="withdraw-summary-row">
+                            <span>Withdraw Amount</span>
+                            <span id="withdraw-summary-amount" class="withdraw-summary-val">₹0.00</span>
+                        </div>
+                        <div class="withdraw-summary-row">
+                            <span>Remaining Balance</span>
+                            <span id="withdraw-summary-remaining" class="withdraw-summary-val">₹0.00</span>
+                        </div>
+                        <div class="withdraw-summary-row" style="border-top: 1px solid var(--border); padding-top: 0.5rem; margin-top: 0.25rem;">
+                            <span>Processing Time</span>
+                            <span class="withdraw-summary-val" style="color: #a78bfa;">Instant</span>
+                        </div>
+                    </div>
+
+                    <!-- Confirm Button -->
+                    <button id="withdraw-confirm-btn" class="withdraw-confirm-btn" disabled>
+                        💸 Confirm Withdrawal
+                    </button>
+                    <p class="withdraw-disclaimer">Funds are credited to your simulated bank balance instantly.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- AI Chatbot Assistant -->
+    <div id="ai-chat-widget" class="chat-widget">
+        <button id="chat-toggle-btn" class="chat-toggle-btn" title="AI Assistant">
+            <span class="chat-icon">💬</span>
+            <span class="chat-text">AI Copilot</span>
+        </button>
+        <div id="chat-window" class="chat-window">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <span class="chat-header-dot"></span>
+                    <span class="chat-header-title">TradeLens AI Copilot</span>
+                </div>
+                <button id="chat-close-btn" class="chat-close-btn">&times;</button>
+            </div>
+            <div id="chat-messages" class="chat-messages">
+                <div class="chat-msg assistant">
+                    Hello! I am your TradeLens AI Copilot. Ask me questions about your trading performance, win rate, risk score, or best symbols!
+                </div>
+            </div>
+            <form id="chat-form" class="chat-form">
+                <input type="text" id="chat-input" placeholder="Type a message..." autocomplete="off">
+                <button type="submit" class="chat-send-btn">Send</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        /* =====================================================
+           AUTH UI HELPERS — global scope (called via onclick)
+           ===================================================== */
+
+        function switchAuthTab(tab) {
+            // Update tab buttons
+            document.querySelectorAll('.auth-tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.auth-panel').forEach(p => p.classList.remove('active'));
+
+            if (tab === 'login') {
+                document.getElementById('tab-login-btn').classList.add('active');
+                document.getElementById('panel-login').classList.add('active');
+            } else if (tab === 'register') {
+                document.getElementById('tab-register-btn').classList.add('active');
+                document.getElementById('panel-register').classList.add('active');
+            } else if (tab === 'search') {
+                document.getElementById('tab-search-btn').classList.add('active');
+                document.getElementById('panel-search').classList.add('active');
+            }
+        }
+
+        function togglePasswordVisibility(inputId, btnOrId) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const isHidden = input.type === 'password';
+            input.type = isHidden ? 'text' : 'password';
+            const btn = typeof btnOrId === 'string' ? document.getElementById(btnOrId) : btnOrId;
+            if (btn) {
+                btn.innerHTML = isHidden
+                    ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`
+                    : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+            }
+        }
+
+        async function handleRegisterSubmit(e) {
+            e.preventDefault();
+            const msgBox = document.getElementById('register-msg');
+            const username = document.getElementById('reg-username').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const email = document.getElementById('reg-email').value.trim();
+            const broker = document.getElementById('reg-broker').value.trim();
+            const balance = document.getElementById('reg-balance').value;
+            const phoneCountry = document.getElementById('reg-phone-country').value;
+            const phoneNum = document.getElementById('reg-phone').value.trim();
+            const fullPhone = phoneNum ? `${phoneCountry} ${phoneNum}` : '';
+
+            if (!username || !password) {
+                showAuthMsg(msgBox, 'Username and password are required.', 'error');
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username, password,
+                        email: email || undefined,
+                        broker_name: broker || undefined,
+                        balance: balance ? parseFloat(balance) : 10000.0,
+                        phone_number: fullPhone || undefined
+                    })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    showAuthMsg(msgBox, '✅ Account created! You can now sign in.', 'success');
+                    // Pre-fill login
+                    document.getElementById('username').value = username;
+                    setTimeout(() => switchAuthTab('login'), 1800);
+                } else {
+                    showAuthMsg(msgBox, data.error || 'Registration failed.', 'error');
+                }
+            } catch (err) {
+                showAuthMsg(msgBox, 'Network error. Please try again.', 'error');
+            }
+        }
+
+        function showAuthMsg(el, text, type) {
+            if (!el) return;
+            el.textContent = text;
+            el.className = 'auth-msg-box ' + type;
+            el.style.display = 'block';
+            if (type === 'success') {
+                setTimeout(() => { el.style.display = 'none'; }, 4000);
+            }
+        }
+
+        // Patch: make auth-error element work with the new UI
+        document.addEventListener('DOMContentLoaded', () => {
+            const authErr = document.getElementById('auth-error');
+            if (!authErr) return;
+            // Observe style changes on auth-error and forward to new UI
+            const observer = new MutationObserver(() => {
+                const txt = authErr.textContent;
+                const visible = authErr.style.display !== 'none' && txt;
+                const msgBox = document.getElementById('auth-error');
+                if (visible) {
+                    msgBox.className = 'auth-msg-box error';
+                    msgBox.style.display = 'block';
+                }
+            });
+            observer.observe(authErr, { attributes: true, childList: true, subtree: true });
+
+            // Particle canvas animation
+            const canvas = document.getElementById('auth-particles-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+
+            const particles = Array.from({ length: 40 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 2 + 0.5,
+                dx: (Math.random() - 0.5) * 0.4,
+                dy: (Math.random() - 0.5) * 0.4,
+                a: Math.random() * 0.5 + 0.1
+            }));
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.dx; p.y += p.dy;
+                    if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(99,102,241,${p.a})`;
+                    ctx.fill();
+                });
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+        });
+    </script>
+</body>
+</html>
